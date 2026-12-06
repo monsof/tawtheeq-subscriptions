@@ -1,0 +1,38 @@
+{
+  "name": "tawtheeq-subscriptions",
+  "productName": "MonsofVerify",
+  "version": "1.0.1",
+  "description": "منظومة اشتراكات التوثيق - إعداد المهندس منصف أبوبكر",
+  "author": "Monsof Abubaker",
+  "license": "MIT",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis --x64"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "ly.monsof.verify-subs",
+    "productName": "MonsofVerify",
+    "copyright": "إعداد المهندس منصف أبوبكر",
+    "files": ["main.js", "index.html", "build/icon.ico", "package.json"],
+    "directories": { "output": "dist" },
+    "win": { "target": [{ "target": "nsis", "arch": ["x64"] }], "icon": "build/icon.ico" },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": "always",
+      "createStartMenuShortcut": true,
+      "shortcutName": "منظومة اشتراكات التوثيق",
+      "uninstallDisplayName": "منظومة اشتراكات التوثيق",
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "artifactName": "Tawtheeq-Setup-${version}.exe",
+      "deleteAppDataOnUninstall": false
+    }
+  }
+}
